@@ -1,0 +1,10 @@
+{
+  "name": "Hla Say Yar Fan Cost Calculator",
+  "short_name": "Hla Say Yar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f5f8",
+  "theme_color": "#b91c1c",
+  "lang": "my",
+  "icons": []
+}

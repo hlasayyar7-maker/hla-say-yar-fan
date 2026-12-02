@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#b91c1c">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Hla Say Yar Fan Cost</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#202431;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
+header{background:linear-gradient(120deg,#991b1b,#dc2626);color:#fff;padding:20px 15px 26px}
+h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;opacity:.9}.wrap{max-width:760px;margin:-12px auto 30px;padding:0 12px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:13px 0;box-shadow:0 3px 14px #1111}
+h2{font-size:16px;margin:0 0 12px}.muted{font-size:12px;color:#6b7280}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+label{font-size:12px;color:#596273}input{width:100%;min-width:0;padding:12px 10px;border:1px solid #cbd0d8;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:#202431}
+input:focus{outline:2px solid #fecaca;border-color:#b91c1c}
+.product{border:1px solid #e8eaf0;border-radius:11px;padding:10px;margin:9px 0}.product-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:650;font-size:14px}.code{font-size:11px;background:#fef2f2;color:#991b1b;padding:4px 8px;border-radius:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.radio{display:flex;gap:15px;flex-wrap:wrap;margin:8px 0}.radio label{display:flex;align-items:center;gap:5px}.radio input{width:auto}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:11px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;min-width:0}.metric span{display:block;font-size:11px;color:#6b7280}.metric strong{display:block;font-size:16px;margin-top:5px;overflow-wrap:anywhere}
+.highlight{background:#fff7ed;border-color:#fed7aa}.highlight strong{color:#9a3412}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:9px;padding:12px 14px;background:#b91c1c;color:white;font:inherit;font-size:14px;font-weight:650;cursor:pointer}button.secondary{background:#f3f4f6;color:#333;border:1px solid #ddd}button.gold{background:#fbbf24;color:#422006}
+.hist{padding:11px 0;border-top:1px solid #eee}.hist:first-child{border:0}.histrow{display:flex;justify-content:space-between;gap:10px}.histrow small{display:block;color:#777;margin-top:3px}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:10px;border-radius:9px;font-size:12px;margin-top:8px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.metric strong{font-size:15px}}
+@media print{header{background:#991b1b!important;print-color-adjust:exact}.no-print{display:none!important}.wrap{margin:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div style="max-width:760px;margin:auto"><h1>Hla Say Yar – ယပ်တောင် ကုန်ကျစရိတ်</h1><div class="sub">Fan Cost Calculator · Version 2.1</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2>၁။ အော်ဒါအချက်အလက်</h2>
+<div class="grid">
+<div class="field"><label for="customer">Customer / အော်ဒါအမည်</label><input id="customer" type="text" placeholder="အမည်ထည့်ပါ"></div>
+<div class="field"><label for="date">ရက်စွဲ</label><input id="date" type="date"></div>
+</div></section>
+
+<section class="card">
+<h2>၂။ ယပ်တောင်တစ်ခုချင်းစီ၏ ဝယ်ဈေး</h2>
+<p class="muted">ဈေးနှုန်းကို အောက်ပါအကွက်ထဲ တိုက်ရိုက်ရိုက်ထည့်ပါ။ ထည့်လိုက်သည်နှင့် အော်ဒါတွက်ချက်မှုတွင် ချက်ချင်းအသုံးပြုပါမည်။</p>
+<div id="priceInputs"></div>
+<div class="buttons no-print"><button type="button" class="secondary" id="savePricesBtn">ဝယ်ဈေးများ သိမ်းမည်</button></div>
+<div id="priceStatus" class="muted" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>၃။ အော်ဒါယပ်တောင် အရေအတွက်</h2>
+<p class="muted">မှာယူသည့် အရေအတွက်ကို ထည့်ပါ။ သက်ဆိုင်ရာ ယပ်တောင်ဖိုးကို အလိုအလျောက်တွက်ပေးပါမည်။</p>
+<div id="orderInputs"></div>
+</section>
+
+<section class="card">
+<h2>၄။ ဆေးရိုက်ခနှင့် အခြားကုန်ကျစရိတ်</h2>
+<div class="field"><label>ဆေးရိုက်ခတွက်နည်း</label>
+<div class="radio">
+<label><input type="radio" name="printMode" value="unit" checked> တစ်ခုချင်း</label>
+<label><input type="radio" name="printMode" value="order"> အော်ဒါတစ်ခုလုံး</label>
+</div></div>
+<div class="grid">
+<div class="field"><label id="printLabel" for="printCost">ဆေးရိုက်ခ (တစ်ခုလျှင်)</label><input id="printCost" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+<div class="field"><label for="otherCost">အခြားကုန်ကျစရိတ်</label><input id="otherCost" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>၅။ ရောင်းရငွေ</h2>
+<div class="field"><label for="revenue">အော်ဒါတစ်ခုလုံး၏ ရောင်းရငွေ (ကျပ်)</label><input id="revenue" type="number" min="0" step="1" inputmode="numeric" value="0" placeholder="ရောင်းရငွေ ထည့်ပါ"></div>
+<p class="muted">အမြတ်/အရှုံး = ရောင်းရငွေ − စုစုပေါင်းကုန်ကျစရိတ်။ ၂၀% အမြတ်ကို အလိုအလျောက် မထည့်တွက်ပါ။</p>
+</section>
+
+<section class="card">
+<h2>၆။ စုစုပေါင်းကျသင့်ငွေနှင့် အမြတ်</h2>
+<div class="metrics">
+<div class="metric"><span>ယပ်တောင်ဖိုး</span><strong id="fanTotal">0 ကျပ်</strong></div>
+<div class="metric"><span>ဆေးရိုက်ခ</span><strong id="printTotal">0 ကျပ်</strong></div>
+<div class="metric"><span>အခြားကုန်ကျစရိတ်</span><strong id="otherTotal">0 ကျပ်</strong></div>
+<div class="metric highlight"><span>စုစုပေါင်းကုန်ကျစရိတ်</span><strong id="costTotal">0 ကျပ်</strong></div>
+<div class="metric"><span>ရောင်းရငွေ</span><strong id="revenueTotal">0 ကျပ်</strong></div>
+<div class="metric highlight"><span>အမြတ် / အရှုံး</span><strong id="profitTotal">0 ကျပ်</strong></div>
+<div class="metric"><span>စုစုပေါင်းအရေအတွက်</span><strong id="qtyTotal">0 ခု</strong></div>
+<div class="metric"><span>တစ်ခုချင်းကုန်ကျစရိတ်</span><strong id="unitCost">0 ကျပ်</strong></div>
+</div>
+<div class="buttons no-print">
+<button type="button" id="saveOrderBtn">အော်ဒါနှင့် အမြတ်မှတ်တမ်း သိမ်းမည်</button>
+<button type="button" class="gold" onclick="window.print()">ပုံနှိပ် / PDF</button>
+<button type="button" class="secondary" id="csvBtn">Excel CSV ထုတ်မည်</button>
+<button type="button" class="secondary" id="resetBtn">အသစ်စမည်</button>
+</div>
+<div id="message" class="notice" style="display:none" aria-live="polite"></div>
+</section>
+
+<section class="card no-print">
+<h2>၇။ အမြတ်အစွန်းမှတ်တမ်း</h2>
+<div class="metrics" style="margin-bottom:12px">
+<div class="metric"><span>အော်ဒါအရေအတွက်</span><strong id="orderCount">0</strong></div>
+<div class="metric"><span>စုစုပေါင်းရောင်းရငွေ</span><strong id="sumRevenue">0 ကျပ်</strong></div>
+<div class="metric"><span>စုစုပေါင်းကုန်ကျစရိတ်</span><strong id="sumCost">0 ကျပ်</strong></div>
+<div class="metric highlight"><span>စုစုပေါင်းအမြတ် / အရှုံး</span><strong id="sumProfit">0 ကျပ်</strong></div>
+</div>
+<div id="history"><p class="muted">အော်ဒါမှတ်တမ်း မရှိသေးပါ။</p></div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const products=[
+ {name:'ပန်းငါးပွင့်',code:'104'},
+ {name:'ကြာဖူး',code:'105'},
+ {name:'လိုင်းပြောင်',code:'005'},
+ {name:'ပရိက္ခရာ',code:'008'},
+ {name:'ပဌာန်းအဝိုင်း',code:'004B'}
+];
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const money=n=>Math.round(Number(n)||0).toLocaleString('en-US')+' ကျပ်';
+function readStore(key,fallback){
+ try{const x=localStorage.getItem(key);return x?JSON.parse(x):fallback}catch(e){return fallback}
+}
+function writeStore(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
+}
+function prices(){const p=readStore('hsyFanPrices21',null);return Array.isArray(p)&&p.length===5?p:[0,0,0,0,0]}
+function renderInputs(){
+ const p=prices();
+ $('priceInputs').innerHTML=products.map((x,i)=>`
+ <div class="product"><div class="product-head"><span>${x.name}</span><span class="code">Code ${x.code}</span></div>
+ <div class="field"><label for="price${i}">တစ်ခုဝယ်ဈေး (ကျပ်)</label><input id="price${i}" type="number" min="0" step="1" inputmode="numeric" value="${p[i]||0}" placeholder="ဥပမာ 500"></div></div>`).join('');
+ $('orderInputs').innerHTML=products.map((x,i)=>`
+ <div class="product"><div class="product-head"><span>${x.name}</span><span class="code">Code ${x.code}</span></div>
+ <div class="two">
+ <div class="field"><label for="qty${i}">အော်ဒါအရေအတွက် (ခု)</label><input id="qty${i}" type="number" min="0" step="1" inputmode="numeric" value="0" placeholder="0"></div>
+ <div class="field"><label for="unitPrice${i}">ဝယ်ဈေး (တစ်ခု)</label><input id="unitPrice${i}" type="number" value="${p[i]||0}" readonly></div>
+ </div></div>`).join('');
+}
+function calculate(){
+ let qty=0,fan=0;
+ products.forEach((x,i)=>{
+  const q=num('qty'+i),price=num('unitPrice'+i);
+  qty+=q;fan+=q*price;
+ });
+ const mode=document.querySelector('input[name="printMode"]:checked').value;
+ const pc=num('printCost'),printing=mode==='unit'?pc*qty:pc;
+ const other=num('otherCost'),revenue=num('revenue');
+ const cost=fan+printing+other,profit=revenue-cost;
+ $('printLabel').textContent=mode==='unit'?'ဆေးရိုက်ခ (တစ်ခုလျှင်)':'ဆေးရိုက်ခ (အော်ဒါတစ်ခုလုံး)';
+ $('fanTotal').textContent=money(fan);
+ $('printTotal').textContent=money(printing);
+ $('otherTotal').textContent=money(other);
+ $('costTotal').textContent=money(cost);
+ $('revenueTotal').textContent=money(revenue);
+ $('profitTotal').textContent=money(profit);
+ $('qtyTotal').textContent=qty.toLocaleString()+' ခု';
+ $('unitCost').textContent=money(qty?cost/qty:0);
+ return {customer:$('customer').value.trim(),date:$('date').value,
+  items:products.map((x,i)=>({name:x.name,code:x.code,qty:num('qty'+i),unitCost:num('unitPrice'+i)})),
+  qty,fan,printMode:mode,print:printing,other,cost,revenue,profit};
+}
+function showMessage(s){$('message').textContent=s;$('message').style.display='block'}
+function savePrices(){
+ const p=products.map((x,i)=>num('price'+i));
+ products.forEach((x,i)=>{$('unitPrice'+i).value=p[i]});
+ const ok=writeStore('hsyFanPrices21',p);
+ $('priceStatus').textContent=ok?'ဝယ်ဈေးများ သိမ်းဆည်းပြီးပါပြီ။':'ဖုန်း Browser ရဲ့ Storage ခွင့်ပြုချက်ကို စစ်ဆေးပါ။';
+ calculate();
+}
+function saveOrder(){
+ const x=calculate();
+ if(!x.qty){showMessage('အော်ဒါအရေအတွက်ကို အနည်းဆုံး ၁ ခု ထည့်ပါ။');return}
+ if(!x.revenue){showMessage('ရောင်းရငွေကို ထည့်ပါ။');return}
+ x.id=Date.now();
+ const h=readStore('hsyFanHistory21',[]);
+ h.unshift(x);
+ if(!writeStore('hsyFanHistory21',h)){showMessage('မှတ်တမ်းသိမ်းမရပါ။ Browser Storage ခွင့်ပြုချက်ကို စစ်ဆေးပါ။');return}
+ renderHistory();showMessage('အော်ဒါနှင့် အမြတ်အစွန်းမှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။');
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHistory(){
+ const h=readStore('hsyFanHistory21',[]);
+ const sum=k=>h.reduce((a,x)=>a+(Number(x[k])||0),0);
+ $('orderCount').textContent=h.length.toLocaleString();
+ $('sumRevenue').textContent=money(sum('revenue'));
+ $('sumCost').textContent=money(sum('cost'));
+ $('sumProfit').textContent=money(sum('profit'));
+ $('history').innerHTML=h.length?h.map(x=>`
+ <div class="hist"><div class="histrow"><div><b>${safe(x.customer||'အမည်မရှိ')}</b><small>${safe(x.date||'')} · ${x.qty} ခု</small></div>
+ <div style="text-align:right"><b>${money(x.profit)}</b><small>ရောင်းရငွေ ${money(x.revenue)}</small></div></div>
+ <small>ကုန်ကျ ${money(x.cost)} · ${x.items.filter(i=>i.qty).map(i=>safe(i.name)+' '+i.qty+'ခု').join('၊ ')}</small>
+ <div class="buttons"><button type="button" class="secondary" data-delete="${x.id}">မှတ်တမ်းဖျက်ရန်</button></div></div>`).join(''):'<p class="muted">အော်ဒါမှတ်တမ်း မရှိသေးပါ။</p>';
+}
+function deleteOrder(id){
+ if(!confirm('ဒီအော်ဒါမှတ်တမ်းကို ဖျက်မလား။'))return;
+ writeStore('hsyFanHistory21',readStore('hsyFanHistory21',[]).filter(x=>x.id!==id));renderHistory();
+}
+function exportCSV(){
+ const h=readStore('hsyFanHistory21',[]);
+ if(!h.length){showMessage('ထုတ်ယူရန် မှတ်တမ်းမရှိပါ။');return}
+ const rows=[['Customer','Date','Quantity','Fan Cost','Printing','Other Cost','Total Cost','Revenue','Profit'],
+ ...h.map(x=>[x.customer,x.date,x.qty,x.fan,x.print,x.other,x.cost,x.revenue,x.profit])];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='Hla-Say-Yar-Fan-Profit-Records.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetForm(){
+ if(!confirm('လက်ရှိအော်ဒါအချက်အလက်များကို ရှင်းမလား။'))return;
+ $('customer').value='';products.forEach((x,i)=>$('qty'+i).value=0);
+ $('printCost').value=0;$('otherCost').value=0;$('revenue').value=0;calculate();
+}
+renderInputs();
+$('date').value=new Date().toISOString().slice(0,10);
+document.addEventListener('input',function(e){
+ const id=e.target&&e.target.id;
+ if(/^price[0-4]$/.test(id||'')){
+  const i=Number(id.slice(5));$('unitPrice'+i).value=Math.max(0,Number(e.target.value)||0);
+ }
+ if(id==='price0'||id==='price1'||id==='price2'||id==='price3'||id==='price4'||/^qty[0-4]$/.test(id||'')||
+ ['customer','date','printCost','otherCost','revenue'].includes(id))calculate();
+});
+document.addEventListener('change',function(e){if(e.target&&e.target.name==='printMode')calculate()});
+$('savePricesBtn').addEventListener('click',savePrices);
+$('saveOrderBtn').addEventListener('click',saveOrder);
+$('csvBtn').addEventListener('click',exportCSV);
+$('resetBtn').addEventListener('click',resetForm);
+$('history').addEventListener('click',function(e){const b=e.target.closest('[data-delete]');if(b)deleteOrder(Number(b.dataset.delete))});
+calculate();renderHistory();
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
