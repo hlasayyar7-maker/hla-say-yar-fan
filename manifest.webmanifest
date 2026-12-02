@@ -1,10 +1,32 @@
+
 {
   "name": "Hla Say Yar Fan Cost Calculator",
   "short_name": "Hla Say Yar",
+  "description": "Hla Say Yar Fan Cost Calculator - calculate fan purchase costs, printing fees, other costs, revenue and profit or loss.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f5f8",
   "theme_color": "#b91c1c",
   "lang": "my",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
